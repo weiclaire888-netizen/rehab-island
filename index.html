@@ -6,7 +6,7 @@
 <meta name="description" content="物理治療師國考免費練習。108 到 115 年考選部歷屆試題 7,657 題，六科分開練，答對就蓋你自己的 3D 小島。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="復健海島｜物理治療師國考練習">
-<meta property="og:description" content="歷屆試題 7,657 題，六科分開練。答對一題，島就多一點。免費，不用註冊。">
+<meta property="og:description" content="歷屆試題 7,657 題，六科分開練。每答對 5 題，就蓋一次。免費，不用註冊。">
 <meta property="og:image" content="https://weiclaire888-netizen.github.io/rehab-island/cover.jpg">
 <meta property="og:url" content="https://weiclaire888-netizen.github.io/rehab-island/">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@ body.open #tags,body.open #next,body.open #nav{opacity:0;visibility:hidden}#tags
 #bar p{margin:0}#bar p b{display:block;font-size:18px;line-height:1.35}#bar p span{font-size:15px;color:var(--mute)}#bar p .er{color:var(--no);font-weight:700}#bar .row{margin:12px 0 0}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.chips button{border-radius:13px;background:var(--soft);padding:8px 0 7px;font-size:14px;font-weight:700;line-height:1.3;border:2px solid transparent}.chips i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 4px}.chips [aria-pressed=true]{border-color:var(--ink);background:var(--card)}
 body.placing :is(#tags,#next,#nav){opacity:0;visibility:hidden}
-#toast{position:fixed;left:50%;top:84px;padding:10px 20px;font-weight:700;font-size:17px;white-space:nowrap;transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:.35s}#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast{z-index:20;position:fixed;left:50%;top:84px;padding:10px 20px;font-weight:700;font-size:17px;white-space:nowrap;transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:.35s}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <canvas id="c" tabindex="0" role="img" aria-label="復健海島"></canvas>
 <div id="tags"></div>
@@ -65,7 +65,7 @@ body.placing :is(#tags,#next,#nav){opacity:0;visibility:hidden}
 #head>svg.bg{position:absolute;right:52px;top:-34px;width:150px;height:150px;stroke-width:1;color:var(--s);opacity:.2}
 #head div{flex:1;position:relative}#head small{display:block;font-size:14px;line-height:1.3}#head h2{font-size:25px}
 #head button{width:46px;height:46px;border-radius:15px;background:#fff;color:#12353b;display:grid;place-items:center;position:relative}
-#seg{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:10px 20px 0;flex:none}#seg i{height:6px;border-radius:3px;background:var(--line)}#seg .f{background:var(--s)}[data-sky=night] #seg .f{background:var(--sn)}#seg .new{animation:nw .9s .7s backwards}@keyframes nw{0%{background:var(--line)}40%{transform:scaleY(2.6)}}
+#seg{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:10px 20px 0;flex:none}#seg i{height:6px;border-radius:3px;background:var(--line)}#seg .f{background:var(--s)}#seg .pd{background:linear-gradient(var(--s),var(--s)) center/100% 100%;opacity:.38}[data-sky=night] #seg .pd{background:var(--sn)}[data-sky=night] #seg .f{background:var(--sn)}#seg .new{animation:nw .9s .7s backwards}@keyframes nw{0%{background:var(--line)}40%{transform:scaleY(2.6)}}
 #body{overflow-y:auto;overscroll-behavior:contain;padding:14px 20px calc(22px + env(safe-area-inset-bottom));outline:0}
 .meta{margin:0 0 5px;color:var(--mute);font-size:14px}.q{font-size:20px;line-height:1.5;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere}
 .o{display:grid;gap:9px}.o button{display:flex;gap:13px;align-items:center;text-align:left;min-height:54px;padding:9px 16px;border-radius:15px;background:var(--soft);font-weight:500;line-height:1.45;transition:transform .1s,background .2s}.o button:active{transform:scale(.98);background:var(--line)}.o b{color:var(--mute);width:14px;flex:none}
