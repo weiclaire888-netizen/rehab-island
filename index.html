@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="復健海島｜物理治療師國考練習">
 <meta property="og:description" content="歷屆試題 7,657 題，六科分開練。每答對 5 題，就蓋一次。免費，不用註冊。">
-<meta property="og:image" content="https://weiclaire888-netizen.github.io/rehab-island/cover.jpg">
+<meta property="og:image" content="https://weiclaire888-netizen.github.io/rehab-island/cover.jpg?v=2">
 <meta property="og:url" content="https://weiclaire888-netizen.github.io/rehab-island/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -105,11 +105,30 @@ label{display:block;font-weight:700;margin:12px 0 5px}input[type=text],textarea,
 #sheet.tall{max-height:86%}
 @media(max-width:899px){#sheet.tall{max-height:88%}#sheet.tall #head{padding:8px 12px 8px 20px}#sheet.tall #head h2{font-size:21px}#sheet.tall #seg{padding-top:8px}.q{font-size:22px}.o button{font-size:18px;min-height:60px}.meta{font-size:15px}.e,.a{font-size:18px}.m{font-size:16px}}
 </style>
+<style>
+#intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;pointer-events:none;padding:calc(56px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(#1c3f6be6,#24507dcc 18%,#2f5a8573 29%,#2f5a8500 40%,#0d3d4a00 64%,#0b3440e0);transition:opacity .45s}
+#intro.out{opacity:0}#intro p{margin:0}
+#intro .k{font-size:17px;font-weight:700;color:#ffd68a}
+#intro h2{font-size:clamp(60px,18.5vw,104px);font-weight:900;line-height:1.12;margin:4px 0 8px;white-space:nowrap}
+#intro .t{font-size:21px;font-weight:700;line-height:1.45}
+#intro .d{width:100%;max-width:420px;pointer-events:auto}
+#intro .d button{width:100%;min-height:62px;border-radius:20px;font-size:20px;font-weight:700}
+#intro .d .p{background:#ffd68a;color:#1b2a22;box-shadow:0 5px 0 #b98a35}#intro .d .p:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a35}
+#intro .d .h{min-height:48px;margin:12px 0 2px;font-size:17px;text-decoration:underline;text-underline-offset:5px}
+#intro .f{font-size:15px;color:#dcebe8}
+#intro .in{animation:rise .8s cubic-bezier(.2,.9,.25,1) backwards}#intro .d.in{animation-delay:.25s}@keyframes rise{0%{opacity:0;transform:translateY(18px)}}
+#veil{position:fixed;inset:0;z-index:29;background:#0d3d4a;opacity:0;pointer-events:none;transition:opacity .4s}#veil.on{opacity:1}
+body.intro :is(#top,#tags,#next,#nav){visibility:hidden;opacity:0}
+@media(min-width:900px){#intro{padding-top:3.5vh;padding-bottom:20px}#intro h2{font-size:84px}#intro .t{font-size:22px}}
+@media(max-height:640px){#intro{padding-top:24px}#intro h2{font-size:52px}#intro .t{font-size:18px}}
+</style>
+<div id="veil"></div>
+<section id="intro" aria-labelledby="ih" hidden><div class="in"><p class="k">物理治療師國考練習</p><h2 id="ih">復健海島</h2><p class="t">答對題目，蓋出自己的島</p></div><div class="d in"><button class="p" id="istart" data-a="enter">開始蓋我的島</button><button class="h" id="ihow" data-a="how">怎麼玩</button><p class="f" id="ifoot">免費，不用註冊。歷屆試題 7,657 題</p></div></section>
 <section id="sheet" aria-labelledby="hd"><div id="head"></div><div id="seg" aria-hidden="true"></div><div id="body" tabindex="-1"></div><div id="foot"></div></section>
 <script src="questions.js"></script>
 <script src="three.min.js"></script>
-<script src="world.js"></script>
+<script src="world.js?v=1230b"></script>
 <script src="count.js"></script>
-<script src="game.js?v=1230a"></script>
+<script src="game.js?v=1230b"></script>
 </body>
 </html>

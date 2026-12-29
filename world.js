@@ -165,7 +165,7 @@ const back = k => { const c = 1.6; return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1
 
 // ---- 相機 ----
 let mode = null, foc = null, yaw = .7, pit = .3, zoom = 1, sx = 0, sy = 0, wx = 0, wy = 0, idle = 9, moving = true, tgt = V(0,1.6,0), wt = V(0,1.6,0), dist = 60, wd = 60, wantYaw = null, time = 0, last = 0;
-const home = () => { const as = innerWidth/innerHeight, hf = Math.tan(cam.fov*Math.PI/360), e = mode === 'hex' ? Math.min(ext+5,26) : Math.max(8,ext); wt.set(mid[0],1.2,mid[1]); wd = Math.max(e*.97/(hf*as), e*.93/(hf*1.15))*(as < .8 && !mode ? .92 : 1.04); };
+const home = () => { const as = innerWidth/innerHeight, hf = Math.tan(cam.fov*Math.PI/360), e = mode === 'hex' ? Math.min(ext+5,26) : Math.max(6.8,ext); wt.set(mid[0],1.2,mid[1]); wd = Math.max(e*.97/(hf*as), e*.93/(hf*1.15))*(as < .8 && !mode ? .92 : 1.04); };
 const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); if (!foc) home(); }; addEventListener('resize', resize);
 const ptr = new Map(); let moved = 0, pinch = 0; const clampP = v => clamp(v,.1,1.25);
 cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId,[e.clientX,e.clientY]); moved = pinch = 0; wantYaw = null; });
@@ -216,6 +216,8 @@ const World = window.World = { ORDER, LM, DECOR, onpick:null, onframe:null,
   addFolk:n => addFolk(FC[n%5]), addBoat,
   start() { resize(); dist = wd*(calm?1:1.7); requestAnimationFrame(frame); },
   sky(m, snap) { want = SKY[m] || SKY.day; if (snap) { COLS.forEach(k => now[k].set(want[k])); ['si','hi','star','night'].forEach(k => now[k] = want[k]); now.p.set(...want.p); } },
+  // 開場鏡頭：壓低、靠近，讓小島和天空都進畫面
+  hero(z = .84) { mode = null; foc = null; pit = .27; yaw = .55; zoom = z; wantYaw = null; home(); dist = wd*(calm ? 1 : 1.5); },
   shift(x,y) { wx = x; wy = y; }, run(on) { moving = on; },
   focus(s) { mode = null; setMarks([]); foc = s && LM[s] ? s : null; if (!foc) { pit = Math.min(pit,.3+(ext-6)*.005); home(); return; } const l = LM[s], as = innerWidth/innerHeight; wt.set(l.x,l.g.position.y+l.top*.45,l.z); wd = clamp((l.top+4.5)/(as < .8 ? .42 : .62), 13, 30); wantYaw = l.g.rotation.y+(l.d === 'O' ? 1.2 : .5); pit = .24; zoom = 1; },
   // 新構件飛入並組裝
