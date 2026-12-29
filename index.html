@@ -95,11 +95,17 @@ details{border-bottom:1px solid var(--line)}summary{min-height:48px;padding:11px
 label{display:block;font-weight:700;margin:12px 0 5px}input[type=text],textarea,select{width:100%;border:1.5px solid #7c9597;border-radius:13px;padding:10px 13px;background:var(--card);font-size:16px;min-height:48px}textarea{min-height:120px;resize:vertical}#msg{font-weight:700;min-height:1.6em;margin:8px 0}
 #foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);flex:none;padding:0 10px}#foot button{display:flex;align-items:center;gap:6px;min-height:50px;padding:0 10px;font-weight:700;font-size:15px}#foot svg{width:18px;height:18px}
 @media(min-width:900px){#sheet,#sheet.res{left:auto;right:16px;top:16px;bottom:16px;width:430px;max-height:none;border-radius:24px;transform:translateX(110%)}#sheet.on{transform:none}#top{padding:18px}#who h1{font-size:24px}body.open #ctl{margin-right:440px}#body{flex:1}}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--soft);border-radius:16px;padding:5px}.md button{min-height:46px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.25;padding:4px}.md [aria-pressed=true]{background:var(--btn);color:var(--on)}
+#tm{font-size:20px;font-variant-numeric:tabular-nums;background:var(--soft);border-radius:12px;padding:6px 13px;line-height:1.4}#tm.low{background:var(--nobg);color:var(--no)}.o [aria-pressed=true]{background:var(--sb);color:#12353b;box-shadow:inset 0 0 0 2.5px var(--s)}.o [aria-pressed=true] b{color:inherit}.btn:disabled{opacity:.4}
+.mc{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.mc button{height:44px;border-radius:11px;background:var(--soft);font-weight:700;font-size:15px;position:relative}.mc .dn{background:var(--sb);color:#12353b}.mc .on{box-shadow:inset 0 0 0 2.5px var(--ink)}.mc .fl::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#e4622f}
+.mb{margin-top:12px}.mb>small{font-size:14px;font-weight:700;color:var(--no)}.mh{display:flex;justify-content:space-between;gap:10px;margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+#sheet.tall{max-height:86%}
+@media(max-width:899px){#sheet.tall{max-height:88%}#sheet.tall #head{padding:8px 12px 8px 20px}#sheet.tall #head h2{font-size:21px}#sheet.tall #seg{padding-top:8px}.q{font-size:22px}.o button{font-size:18px;min-height:60px}.meta{font-size:15px}.e,.a{font-size:18px}.m{font-size:16px}}
 </style>
 <section id="sheet" aria-labelledby="hd"><div id="head"></div><div id="seg" aria-hidden="true"></div><div id="body" tabindex="-1"></div><div id="foot"></div></section>
 <script src="questions.js"></script>
 <script src="three.min.js"></script>
 <script src="world.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=1229b"></script>
 </body>
 </html>
