@@ -29,7 +29,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 </style>
 <script>
 // 露米（試用中）：網址加 ?lumi=1 才會出現，?lumi=0 關閉
-try{const q=new URLSearchParams(location.search).get('lumi');if(q)localStorage.setItem('lumi',q);if(localStorage.getItem('lumi')>0)addEventListener('load',()=>setTimeout(()=>import('./lumi.js?v=9').catch(()=>{}),1800))}catch(e){}
+try{const q=new URLSearchParams(location.search).get('lumi');if(q)localStorage.setItem('lumi',q);if(localStorage.getItem('lumi')>0)addEventListener('load',()=>setTimeout(()=>import('./lumi.js?v=10').catch(()=>{}),1800))}catch(e){}
 </script>
 </head>
 <body>
@@ -148,6 +148,6 @@ body.intro :is(#top,#tags,#next,#nav){visibility:hidden;opacity:0}
 <script src="three.min.js"></script>
 <script src="world.js?v=1230b"></script>
 <script src="count.js"></script>
-<script src="game.js?v=1231b"></script>
+<script src="game.js?v=1231c"></script>
 </body>
 </html>
