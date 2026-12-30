@@ -223,4 +223,6 @@ document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.t
 if (!W) { $('#next').innerHTML = '<div><b>這台裝置無法顯示 3D 畫面</b><small>請更新瀏覽器，或換一台裝置開啟。</small></div>'; $('#nav').hidden = $('#ctl').hidden = $('#tags').hidden = true; return; }
 W.onpick = h => { if (intro) return; if (pm) return onPlace(h); if (view === 'quiz') return; if (h?.lm) return landmark(h.lm); if (view) return view === 'lm' && close(); if (h?.d) { sel = h.d; sfx.tap(); return bar(`<p><b>${W.DECOR[h.d.k].n}</b><span>想怎麼安排？</span></p><div class="row"><button class="btn l" data-a="dstow">收進倉庫</button><button class="btn" data-a="dmove">搬動</button></div>`); } bar(''); };
 reload(); aim(); openIntro(); W.start(); setTimeout(() => { try { thumbs = W.thumbs(); if (view === 'shop') drawB(); } catch (e) {} },80); connect(); [S.sub||'B',...'BGTNOC'].reduce((p,k) => p.then(() => loadSub(k)),new Promise(r => setTimeout(r,900)));
+// 給露米看的唯讀資料：現在的題目、剛答的題目、錯題
+window.RH = { now:() => view === 'quiz' && cur?.q ? { id:cur.q.id, s:cur.q.s, q:cur.q.q, o:cur.q.o, w:S.r[cur.q.id]?.w > 0 } : null, last:() => { const q = byId[recent[recent.length-1]]; return q ? { id:q.id, s:q.s, q:q.q, o:q.o, ok:S.r[q.id].w !== 2 } : null; }, wrongs:() => wrongs().map(q => ({ id:q.id, s:q.s, q:q.q, o:q.o })), name:k => LM[k].s, combo:() => S.combo };
 })();
