@@ -72,8 +72,8 @@ function blob(detail, fn) { // 沒有接縫的球，逐點塑形
 }
 function fill(o) { const n = o.attributes.position.count; for (const a of ['aS', 'aH']) if (!o.attributes[a]) o.setAttribute(a, new THREE.Float32BufferAttribute(new Float32Array(n), 1)); return o; }
 
-const dropShape = d => { const t = Math.acos(clamp(d.y, -1, 1)), ph = Math.atan2(d.z, d.x), r = 1.2 * Math.pow(Math.sin(t), .96) * Math.pow(Math.sin(t / 2), 1.02);
-  const y = Math.cos(t) * 1.12 - .12 + .16 * Math.pow(Math.max(0, Math.cos(t)), 3), b = Math.max(0, y - .2); return V(Math.cos(ph) * r + b * b * .22, y, Math.sin(ph) * r * .96); };
+const dropShape = d => { const t = Math.acos(clamp(d.y, -1, 1)), ph = Math.atan2(d.z, d.x), r = 1.2 * Math.pow(Math.sin(t), .9) * Math.pow(Math.sin(t / 2), .7);
+  const y = Math.cos(t) * 1.12 - .12 + .06 * Math.pow(Math.max(0, Math.cos(t)), 3), b = Math.max(0, y - .2); return V(Math.cos(ph) * r + b * b * .22, y, Math.sin(ph) * r * .96); };
 const bellShape = d => { const c = clamp(d.y, -1, 1), ph = Math.atan2(d.z, d.x), s = Math.pow(Math.sqrt(1 - c * c), .82), m = Math.exp(-Math.pow((c + .22) * 3.4, 2));
   const r = s * (1.1 + m * (.10 + .055 * Math.cos(ph * 9))), y = c * .98 + sstep(-.15, -1, c) * 1.12 + .3 + m * .035 * Math.cos(ph * 9 + 1.5); return V(Math.cos(ph) * r, y, Math.sin(ph) * r); };
 const LOBES = [[0, -.04, .06, .9], ...[[90, .5], [48, .46], [132, .46], [8, .47], [172, .47], [-32, .45], [212, .45], [-68, .42], [248, .42]].map(([a, r]) => [Math.cos(a * Math.PI / 180) * .74, Math.sin(a * Math.PI / 180) * .66 - .04, .0, r]), [.4, .3, -.6, .5], [-.4, .3, -.6, .5], [0, -.3, -.65, .52]];
@@ -93,7 +93,7 @@ function leaf() { const g = new THREE.PlaneGeometry(1, 1, 14, 20), p = g.attribu
   for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, t = p.getY(i) + .5, w = .24 * Math.pow(Math.sin(Math.PI * Math.pow(t, .8)), .8); p.setXYZ(i, u * w, t * .72, -t * t * .26 + u * u * .07 * Math.sin(t * 3.14)); }
   g.computeVertexNormals(); return g; }
 
-const MAKE = { drop: () => blob(14, dropShape), leaf, ball: () => fill(new THREE.SphereGeometry(1, 16, 12)), smile: () => new THREE.TorusGeometry(.085, .017, 8, 18, Math.PI), happy: () => new THREE.TorusGeometry(.085, .026, 8, 18, Math.PI) };
+const MAKE = { drop: () => blob(24, dropShape), leaf, ball: () => fill(new THREE.SphereGeometry(1, 32, 24)), smile: () => new THREE.TorusGeometry(.085, .017, 12, 32, Math.PI), happy: () => new THREE.TorusGeometry(.085, .026, 12, 32, Math.PI) };
 const G = {}, geo = () => { for (const k in MAKE) G[k] ||= MAKE[k](); return G; };
 export async function prepare(pause) { noiseTex(); await pause(); for (const k in MAKE) { G[k] ||= MAKE[k](); await pause(); } }
 const ink = new THREE.MeshStandardMaterial({ color: 0x120d1c, roughness: .12 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff }), blushM = new THREE.MeshBasicMaterial({ color: 0xff6f8d, transparent: true, opacity: .5, depthWrite: false });
@@ -125,7 +125,7 @@ export class Pet {
       if (kind === 'drop') {
         this.feet = [put(g.ball, m, [.25, .15, .3], [-.36, -1.24, .22]), put(g.ball, m, [.25, .15, .3], [.36, -1.24, .22])];
         this.arms = [put(g.ball, m, [.13, .27, .15], [-.99, -.52, .22]), put(g.ball, m, [.13, .27, .15], [.99, -.52, .22])];
-        this.sprout = new THREE.Group(); this.sprout.position.set(.19, 1.1, 0); this.body.add(this.sprout);
+        this.sprout = new THREE.Group(); this.sprout.position.set(.16, 1.0, 0); this.body.add(this.sprout);
         put(new THREE.CylinderGeometry(.03, .045, .26, 10), green, 0, [0, .1, 0], this.sprout);
         this.lv = [-1, 1].map(s => { const l = put(g.leaf, green, [1.15, 1.1, 1.15], [0, .2, 0], this.sprout); l.rotation.set(.35, s * .5, -s * .95); return l; });
         // 露米的名牌
